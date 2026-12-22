@@ -1,0 +1,6 @@
+{
+  "name": "Askari Solar Energy",
+  "description": "Mobile-first e-commerce and order management application for Askari Solar Energy Pakistan (COD only).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

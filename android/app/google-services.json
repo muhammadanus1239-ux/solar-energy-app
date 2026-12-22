@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "786207092270",
+    "project_id": "askari-solar-energy",
+    "storage_bucket": "askari-solar-energy.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:786207092270:android:88cde96bb332fd77d839bf",
+        "android_client_info": {
+          "package_name": "com.askarisolar.energy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASoQtAKSZ1qjGyP8PrCtx7U-miLviip1I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgMaskGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E4B39" />
+      <stop offset="100%" stop-color="#082D22" />
+    </linearGradient>
+    <linearGradient id="sunMaskGrad" x1="176" y1="156" x2="336" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD859" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed solid background for Android adaptive/maskable cropping -->
+  <rect width="512" height="512" fill="url(#bgMaskGrad)" />
+
+  <!-- Centered sun motif strictly within central ~62% safe zone -->
+  <g stroke="url(#sunMaskGrad)" stroke-width="20" stroke-linecap="round">
+    <line x1="256" y1="126" x2="256" y2="154" />
+    <line x1="256" y1="358" x2="256" y2="386" />
+    <line x1="126" y1="256" x2="154" y2="256" />
+    <line x1="358" y1="256" x2="386" y2="256" />
+    <line x1="164" y1="164" x2="184" y2="184" />
+    <line x1="328" y1="328" x2="348" y2="348" />
+    <line x1="348" y1="164" x2="328" y2="184" />
+    <line x1="184" y1="328" x2="164" y2="348" />
+  </g>
+
+  <circle cx="256" cy="256" r="68" fill="url(#sunMaskGrad)" />
+  <circle cx="256" cy="256" r="50" stroke="#0B3D2E" stroke-opacity="0.16" stroke-width="5" />
+</svg>

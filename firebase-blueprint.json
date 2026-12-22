@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Askari Solar Energy user account (customer or admin).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role", "isActive", "createdAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved Pakistani delivery address for a customer.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "pattern": "^03\\d{9}$", "maxLength": 15 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "street": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "isDefault": { "type": "boolean" }
+      },
+      "required": ["label", "fullName", "phone", "city", "area", "street", "isDefault"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Solar product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "icon": { "type": "string", "maxLength": 500 },
+        "order": { "type": "integer" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["name", "icon", "order", "isActive"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Solar product catalog item priced in integer PKR.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "categoryId": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "integer" },
+        "oldPrice": { "type": "integer" },
+        "discountPercent": { "type": "integer" },
+        "images": { "type": "array" },
+        "specs": { "type": "object" },
+        "features": { "type": "array" },
+        "warranty": { "type": "string", "maxLength": 200 },
+        "stock": { "type": "integer" },
+        "inStock": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "searchKeywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "brand", "categoryId", "price", "stock", "inStock", "isActive", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "PriceHistory": {
+      "title": "PriceHistory",
+      "description": "Audit log entry for product price updates.",
+      "type": "object",
+      "properties": {
+        "oldPrice": { "type": "integer" },
+        "newPrice": { "type": "integer" },
+        "changedBy": { "type": "string", "maxLength": 128 },
+        "changedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["oldPrice", "newPrice", "changedBy", "changedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Home carousel promotional banner.",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "link": { "type": "string", "maxLength": 128 },
+        "order": { "type": "integer" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["imageUrl", "title", "link", "order", "isActive"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Customer saved product IDs.",
+      "type": "object",
+      "properties": {
+        "productIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productIds", "updatedAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Customer shopping cart items (productId and qty only).",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["items", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Cash on Delivery customer order with product snapshots and stockDeducted guard.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customer": { "type": "object" },
+        "address": { "type": "object" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "integer" },
+        "deliveryFee": { "type": "integer" },
+        "total": { "type": "integer" },
+        "payment": { "type": "object" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "packed", "shipped", "delivered", "cancelled"] },
+        "statusHistory": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "stockDeducted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customer", "address", "items", "subtotal", "deliveryFee", "total", "payment", "status", "statusHistory", "stockDeducted", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review for a delivered order.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "orderId", "rating", "comment", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app order status notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 500 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "orderId", "read", "createdAt"]
+    },
+    "OrderCounter": {
+      "title": "OrderCounter",
+      "description": "Sequential order number generator counter.",
+      "type": "object",
+      "properties": {
+        "last": { "type": "integer" }
+      },
+      "required": ["last"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles with role ('customer' or 'admin')."
+    },
+    "/users/{uid}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Customer saved delivery addresses."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Solar product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Solar products catalog."
+    },
+    "/products/{productId}/priceHistory/{id}": {
+      "schema": { "$ref": "#/entities/PriceHistory" },
+      "description": "Audit log of product price edits by admins."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Home hero carousel banners."
+    },
+    "/wishlists/{uid}": {
+      "schema": { "$ref": "#/entities/Wishlist" },
+      "description": "Per-user saved product IDs."
+    },
+    "/carts/{uid}": {
+      "schema": { "$ref": "#/entities/Cart" },
+      "description": "Per-user cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "COD orders with item snapshots and status tracking."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product reviews for delivered orders."
+    },
+    "/notifications/{id}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Realtime in-app order notifications."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/OrderCounter" },
+      "description": "Order counter document (meta/orderCounter)."
+    }
+  }
+}
